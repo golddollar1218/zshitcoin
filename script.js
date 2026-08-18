@@ -2,7 +2,7 @@
 //  CONFIG — Update these when your token launches
 // ─────────────────────────────────────────────
 const CONFIG = {
-  tokenAddress: "TBA",
+  tokenAddress: "Gkiw8GFD19XtvNmGKDKGeVFRASDRCYpYG8np38JUpump",
 
   // Optional: DexScreener pair address (overrides tokenAddress for chart)
   dexScreenerPair: "",
@@ -10,15 +10,15 @@ const CONFIG = {
   // pump.fun coin page — auto-built from tokenAddress if left empty
   pumpFunUrl: "",
 
-  twitter: "https://x.com/zshitscoin",
-  telegram: "https://t.me/zshitscoin",
+  twitter: "https://x.com/zshitcoin",
+  telegram: "https://t.me/zshitcoin",
 };
 
-const PLACEHOLDER_CA = "TBA";
+const PLACEHOLDER_CA = "Gkiw8GFD19XtvNmGKDKGeVFRASDRCYpYG8np38JUpump";
 
 function isTokenLive() {
   const addr = CONFIG.tokenAddress;
-  return Boolean(addr) && addr !== "TBA";
+  return Boolean(addr) && addr !== "Gkiw8GFD19XtvNmGKDKGeVFRASDRCYpYG8np38JUpump";
 }
 
 function getChartId() {
@@ -28,8 +28,8 @@ function getChartId() {
 
 function getPumpFunUrl() {
   if (CONFIG.pumpFunUrl) return CONFIG.pumpFunUrl;
-  if (isTokenLive()) return `https://pump.fun/coin/TBA/coin/${CONFIG.tokenAddress}`;
-  return "https://pump.fun/coin/TBA";
+  if (isTokenLive()) return `https://pump.fun/coin/Gkiw8GFD19XtvNmGKDKGeVFRASDRCYpYG8np38JUpump/coin/${CONFIG.tokenAddress}`;
+  return "https://pump.fun/coin/Gkiw8GFD19XtvNmGKDKGeVFRASDRCYpYG8np38JUpump";
 }
 
 function buildDexScreenerEmbedUrl(id) {
@@ -46,7 +46,7 @@ function buildDexScreenerEmbedUrl(id) {
     chartType: "usd",
     interval: "15",
   });
-  return `https://dexscreener.com/solana/TBA/${id}?${params.toString()}`;
+  return `https://dexscreener.com/solana/Gkiw8GFD19XtvNmGKDKGeVFRASDRCYpYG8np38JUpump/${id}?${params.toString()}`;
 }
 
 function initContract() {
@@ -94,13 +94,13 @@ function initChart() {
   if (!chartId) {
     iframe.classList.add("hidden");
     placeholder.classList.remove("hidden");
-    link.href = "https://dexscreener.com/solana/TBA";
+    link.href = "https://dexscreener.com/solana/Gkiw8GFD19XtvNmGKDKGeVFRASDRCYpYG8np38JUpump";
     link.textContent = "Browse Solana pairs on DexScreener →";
     return;
   }
 
   iframe.src = buildDexScreenerEmbedUrl(chartId);
-  link.href = `https://dexscreener.com/solana/TBA/${chartId}`;
+  link.href = `https://dexscreener.com/solana/Gkiw8GFD19XtvNmGKDKGeVFRASDRCYpYG8np38JUpump/${chartId}`;
 }
 
 function initNav() {
