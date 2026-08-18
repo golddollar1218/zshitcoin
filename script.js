@@ -14,11 +14,11 @@ const CONFIG = {
   telegram: "https://t.me/zshitcoin",
 };
 
-const PLACEHOLDER_CA = "Gkiw8GFD19XtvNmGKDKGeVFRASDRCYpYG8np38JUpump";
+const PLACEHOLDER_CA = "PASTE_TOKEN_ADDRESS_HERE";
 
 function isTokenLive() {
-  const addr = CONFIG.tokenAddress;
-  return Boolean(addr) && addr !== "Gkiw8GFD19XtvNmGKDKGeVFRASDRCYpYG8np38JUpump";
+  const addr = CONFIG.tokenAddress?.trim();
+  return Boolean(addr) && addr !== PLACEHOLDER_CA && addr.length >= 32;
 }
 
 function getChartId() {
@@ -28,8 +28,8 @@ function getChartId() {
 
 function getPumpFunUrl() {
   if (CONFIG.pumpFunUrl) return CONFIG.pumpFunUrl;
-  if (isTokenLive()) return `https://pump.fun/coin/Gkiw8GFD19XtvNmGKDKGeVFRASDRCYpYG8np38JUpump/coin/${CONFIG.tokenAddress}`;
-  return "https://pump.fun/coin/Gkiw8GFD19XtvNmGKDKGeVFRASDRCYpYG8np38JUpump";
+  if (isTokenLive()) return `https://pump.fun/coin/${CONFIG.tokenAddress}`;
+  return "#";
 }
 
 function buildDexScreenerEmbedUrl(id) {
@@ -46,7 +46,11 @@ function buildDexScreenerEmbedUrl(id) {
     chartType: "usd",
     interval: "15",
   });
-  return `https://dexscreener.com/solana/Gkiw8GFD19XtvNmGKDKGeVFRASDRCYpYG8np38JUpump/${id}?${params.toString()}`;
+  return `https://dexscreener.com/solana/${id}?${params.toString()}`;
+}
+
+function buildDexScreenerPageUrl(id) {
+  return `https://dexscreener.com/solana/${id}`;
 }
 
 function initContract() {
@@ -94,13 +98,16 @@ function initChart() {
   if (!chartId) {
     iframe.classList.add("hidden");
     placeholder.classList.remove("hidden");
-    link.href = "https://dexscreener.com/solana/Gkiw8GFD19XtvNmGKDKGeVFRASDRCYpYG8np38JUpump";
+    link.href = "https://dexscreener.com/solana";
     link.textContent = "Browse Solana pairs on DexScreener →";
     return;
   }
 
+  placeholder.classList.add("hidden");
+  iframe.classList.remove("hidden");
   iframe.src = buildDexScreenerEmbedUrl(chartId);
-  link.href = `https://dexscreener.com/solana/Gkiw8GFD19XtvNmGKDKGeVFRASDRCYpYG8np38JUpump/${chartId}`;
+  link.href = buildDexScreenerPageUrl(chartId);
+  link.textContent = "Open full chart on DexScreener →";
 }
 
 function initNav() {
